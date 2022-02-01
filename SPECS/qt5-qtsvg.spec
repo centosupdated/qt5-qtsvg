@@ -5,7 +5,7 @@
 Summary: Qt5 - Support for rendering and displaying SVG
 Name:    qt5-%{qt_module}
 Version: 5.15.2
-Release: 7%{?dist}
+Release: 8%{?dist}
 
 # See LGPL_EXCEPTIONS.txt, LICENSE.GPL3, respectively, for exception details
 License: LGPLv2 with exceptions or GPLv3 with exceptions
@@ -15,6 +15,9 @@ Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submod
 
 # upstream fix
 Patch0: qtsvg-5.15.2-clamp-parsed-doubles-to-float-representtable-values.patch
+
+# CVE-2021-45930 qt5-qtsvg: qt: out-of-bounds write may lead to DoS
+Patch1: qtsvg-do-stricter-error-checking-when-parsing-path-nodes.patch
 
 BuildRequires: make
 BuildRequires: qt5-qtbase-devel >= %{version}
@@ -110,6 +113,10 @@ popd
 %endif
 
 %changelog
+* Tue Jan 11 2022 Jan Grulich <jgrulich@redhat.com> - 5.15.2-8
+- Fix out-of-bound write that may lead to DoS
+  Resolves: bz#2038488
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 5.15.2-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
