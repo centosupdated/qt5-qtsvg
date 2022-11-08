@@ -4,20 +4,19 @@
 
 Summary: Qt5 - Support for rendering and displaying SVG
 Name:    qt5-%{qt_module}
-Version: 5.15.2
-Release: 4%{?dist}
+Version: 5.15.3
+Release: 1%{?dist}
 
 # See LGPL_EXCEPTIONS.txt, LICENSE.GPL3, respectively, for exception details
 License: LGPLv2 with exceptions or GPLv3 with exceptions
 Url:     http://www.qt.io
 %global majmin %(echo %{version} | cut -d. -f1-2)
-Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-src-%{version}.tar.xz
+Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-opensource-src-%{version}.tar.xz
 
-# Security fixes
-Patch100: qtsvg-CVE-2021-3481-clamp-parsed-doubles-to-float-representable-values.patch
+# upstream fix
+Patch0: qtsvg-5.15.2-clamp-parsed-doubles-to-float-representtable-values.patch
+Patch1: qtsvg-5.15.2-do-strict-error-checking-when-parsing-path-nodes.patch
 
-# CVE-2021-45930 qt5-qtsvg: qt: out-of-bounds write may lead to DoS
-Patch101: qtsvg-do-stricter-error-checking-when-parsing-path-nodes.patch
 
 BuildRequires: qt5-qtbase-devel >= %{version}
 BuildRequires: pkgconfig(zlib)
@@ -125,6 +124,10 @@ popd
 
 
 %changelog
+* Mon Mar 28 2022 Jan Grulich <jgrulich@redhat.com> - 5.15.3-1
+- 5.15.3
+  Resolves: bz#2061405
+
 * Wed Jan 12 2022 Jan Grulich <jgrulich@redhat.com> - 5.15.2-4
 - Fix out-of-bound write that may lead to DoS
   Resolves: bz#2038487
